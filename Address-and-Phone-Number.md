@@ -11,3 +11,5 @@ What is the proper way to store phone numbers? This is in terms of data model, n
 Of course, we want to allow other provinces when we support forms for them. That's a point of validation at the level of application, not data model.
 
 Or we can use https://github.com/daddyz/phonelib, to validate phone numbers from anywhere in the world. 
+
+It's not as clear cut on the addresses, but check out the three options on this page: https://www.quora.com/What-is-the-best-street-address-gem-for-Ruby-on-Rails. 
