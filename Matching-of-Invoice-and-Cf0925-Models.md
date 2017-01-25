@@ -1,12 +1,22 @@
+#Overview
+This page provides an overview of the process of matching Invoices to Cf0925s. 
+
+##Invoice
 The Invoice model is used in the application to save data associated with invoices received by the user.  Invoices will be entered and the application will attempt to match the invoices to the Cf0925 records.  Any invoice may match 0, 1 or more Cf0925 records.
-##Complete
-An invoice is only included in any user reports/summaries, and, it is only matched to invoices when it is considered 'complete'.  An invoice is considered complete when all of the following statements is true:
+###Complete
+An invoice is only included in any user reports/summaries, when it is considered 'complete'.  An invoice is considered complete when all of the following statements is true:
 - the invoice_from field is not blank (note: in the present implementation this is the service_provider_name).  This field is considered blank if it is nil, a zero length string or consists only of spaces.
 - the invoice_amount field is not nil and contains a number greater than 0
 - all dates (invoice_date, service_end, service_start) that are not nil must be considered valid (see below)
 - Of the three dates in the Invoice model  (invoice_date, service_end, service_start), at least one date must be specified
 - if both the service_start and the service_end date are specifed, the service_end date must be the same, or newer as the service_start.
-
+An invoice will be matched to Cf0925 records if it is complete, or if it is not complete - but only missing the invoice_amount.
+##Cf0925
+The Cf0925 model is used in the application to save data associated with the Request To Pay (RTP) form.
+The RTP form has two sections, Part A and Part B.  Part A is used to define a Service Provider and/or Agency, the service date range and the total amount of funding approved for the services.   Part B is used to define a Supplier and up to 3 items and amounts that may be approved for funding.  If Part B is filled out, the application deals with the sum of the 3 items.
+###Printable
+The application checks all RTPs to determine if they have all required information.  If all required information is entered, the RTP is consider to be Printable - and it will be included in matching and summary reports.  When editing a RTP that is Printable, the user will be presented with a Print Button which will allow the RTP to be printed and then submitted to the government for approval.
+To be Printable, an RTP must have Part A completed, Part B completed or both Part A and B completed.
 ##Valid Dates
 There are 3 date fields in the Invoice model. The Rails environment will ensure data entered for these fields must correspond to a valid date and these will be saved in the underlying database upon entry.
 It may be of value to apply further checks on dates entered by the user.  The reason would be to help the user guard against unnoticed typos, for example, a mistyped year could cause assignment of the Invoice to an unexpected Fiscal Year.  Further validation checks will not be included in the MVP release - but some validation may be included in future releases.
