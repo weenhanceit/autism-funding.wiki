@@ -42,8 +42,7 @@ An invoice record will match a Cf0925 record if
 * Given the invoice dates are provided as in columns 1 to 3 of the following table, the **Match If** column is true:
 
 
-|**Invoice
- Date**|**service_start**|**service_end**|**Match If**|
+|**Invoice Date**|**service_start**|**service_end**|**Match If**|
 |:--------------:|:---------------:|:-------------:|:---------------:|
 |dd|ee|
 |don't care|nil|date3|(service_provider_service_start..service_provider_service_end).includes?(date3..date3)|
