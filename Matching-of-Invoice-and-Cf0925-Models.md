@@ -31,6 +31,7 @@ Care should always be taken when implementing such validations.  There may be ci
 ###Matching Process
 
 Once complete, an invoice may be matched against Cf0925 records. Since there may be 1, 2 or 3 dates specified in a completed invoice, and the Cf0925 may specify the possible invoicer in three different fields, the following table tries to describe how to match for the possible scenarios (note this table assumes all dates are valid and invoice is complete).
+
 ###Part A Match
 An invoice record will match a Cf0925 record if
 * The Invoice is matchable AND the Cf0925 is printable
@@ -39,20 +40,20 @@ An invoice record will match a Cf0925 record if
 * Cf0925#service_provider_name == Invoice#invoice_from OR Cf0925#agency_name == Invoice#invoice_from
 
 **AND**
-* Given the invoice dates are provided as in columns 1 to 3 of the following table, the **Match If** column is true:
+* For the given values of the attributes of Invoice in columns 1-3 of the following table, the **Match If** column is true:
 
 
-|**Invoice Date**|**service_start**|**service_end**|**Match If**|
+|**invoice_date**|**service_start**|**service_end**|**Match If**|
 |:--------------:|:---------------:|:-------------:|:---------------:|
-|dd|ee|
-|don't care|nil|date3|(service_provider_service_start..service_provider_service_end).includes?(date3..date3)|
-|don't care|date2|nil|(service_provider_service_start..service_provider_service_end).includes?(date2..date2)|
-|don't care|date2|date3|(service_provider_service_start..service_provider_service_end).includes?(date2..date3)|
-|date1|nil|nil|(service_provider_service_start..service_provider_service_end).includes?(date1..date1) [I think this is questionable.]|
-|date1|don't care|don't care|rtp.fiscal_year.includes?(date1) [but how do we calculate the fiscal year of the rtp?]|
-|nil|date2|nil|rtp.fiscal_year.includes?(date2)[I would question whether this and the next two are right.]|
-|nil|date2|date3|rtp.fiscal_year.includes?(date2..date3)|
-|nil|nil|date3|rtp.fiscal_year.includes?(date3)|
+|**Invoice**|**Invoice**|**Invoice**|**Cf0925**|
+|d/c|nil|date3|(service_provider_service_start..service_provider_service_end).includes?(date3..date3)|
+|d/c|date2|nil|(service_provider_service_start..service_provider_service_end).includes?(date2..date2)|
+|d/c|date2|date3|(service_provider_service_start..service_provider_service_end).includes?(date2..date3)|
+|date1|nil|nil|**[??]**  (service_provider_service_start..service_provider_service_end).includes?(date1..date1)|
+
+Notes on above table:
+* A value of d/c means "don't care".  When a value is "don't care', this means it is not used to determine if there is a match - therefore, it may have any value
+* if the **Match If** column is proceeded by **[??]**  - this means that there have been some questions raised on whether this is a correct matching formula
 
 ###Part B Match
 An invoice record will match a Cf0925 record if
@@ -62,27 +63,21 @@ An invoice record will match a Cf0925 record if
 * Cf0925#supplier_name == Invoice#invoice_from
 
 **AND**
-* Given the invoice dates are provided as in columns 1 to 3 of the following table, the **Match If** column is true:
+* For the given values of the attributes of Invoice in columns 1-3 of the following table, the **Match If** column is true:
 
 
-|**invoice.invoice_date**|**invoice.service_start**|**invoice.service_end**|**Match If**|
+|**invoice_date**|**service_start**|**service_end**|**Match If**|
 |:--------------:|:---------------:|:-------------:|:---------------:|
-|don't care|nil|date3|(service_provider_service_start..service_provider_service_end).includes?(date3..date3)|
-|don't care|date2|nil|(service_provider_service_start..service_provider_service_end).includes?(date2..date2)|
-|don't care|date2|date3|(service_provider_service_start..service_provider_service_end).includes?(date2..date3)|
-|date1|nil|nil|(service_provider_service_start..service_provider_service_end).includes?(date1..date1) [I think this is questionable.]|
-|date1|don't care|don't care|rtp.fiscal_year.includes?(date1) [but how do we calculate the fiscal year of the rtp?]|
-|nil|date2|nil|rtp.fiscal_year.includes?(date2)[I would question whether this and the next two are right.]|
-|nil|date2|date3|rtp.fiscal_year.includes?(date2..date3)|
-|nil|nil|date3|rtp.fiscal_year.includes?(date3)|
-|No idea what's right here|
+|**Invoice**|**Invoice**|**Invoice**|**Cf0925**|
+|date1|d/c|d/c|rtp.fiscal_year.includes?(date1)0|
+|nil|nil|date3|**[??]**  rtp.fiscal_year.includes?(date3)|
+|nil|date2|nil|**[??]**  rtp.fiscal_year.includes?(date2)|
+|nil|date2|date3|**[??]**  rtp.fiscal_year.includes?(date2..date3)|
 
-##date_of_invoice
-[What is this for?]
-Normally, this is the invoice date, but may be derived from other dates if the invoice date is missing.  (Note this table assumes all dates are valid and invoice is complete)
+Notes on above table:
+* The above assumes that we determine a way of calculating the fiscal_year of the Cf0925.  This become problematic if only Part B is filled out, as there are presently no date fields in this section.  It has been suggested, but not finalized, that we add a fiscal year drop down to the edit Cf0925 page.
+* A value of d/c means "don't care".  When a value is "don't care', this means it is not used to determine if there is a match - therefore, it may have any value
+* if the **Match If** column is proceeded by **[??]**  - this means that there have been some questions raised on whether this is a correct matching formula
 
-|**invoice_date**|**service_start**|**service_end**|**date_of_invoice**|
-|:--------------:|:---------------:|:-------------:|:---------------:|
-|nil|don't care|date3|date3|
-|nil|date2|nil|date2|
-|date1|don't care|don't care|date1|
+###An Invoice May Match Both Part A and Part B of a Cf0925
+It should be noted that any invoice may not match any Cf0925s, it may match Part A of a Cf0925, ait may match Part B of a Cf0925 or it may match both Part A and Part B of a Cf0925
