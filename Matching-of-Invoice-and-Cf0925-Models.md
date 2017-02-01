@@ -9,7 +9,7 @@ An invoice is only included in any user reports/summaries, when it is considered
 - the invoice_amount field is not nil and contains a number greater than 0
 - all dates (invoice_date, service_end, service_start) that are not nil must be considered valid (see below)
 - Of the three dates in the Invoice model  (invoice_date, service_end, service_start), at least one date must be specified
-- if both the service_start and the service_end date are specifed, the service_end date must be the same, or newer as the service_start.
+- if both the service_start and the service_end date are specifed, the service_end date must be the same, or newer as the service_start AND the funded child's fiscal year for the service_start and the service_end must be the same.
 
 An invoice that is complete, or, if it is not complete - but only missing the invoice_amount, is considered a matchable invoice.  Matchable invoices are matched against all Cf0925 records for the same funded child.  
 ##Cf0925
