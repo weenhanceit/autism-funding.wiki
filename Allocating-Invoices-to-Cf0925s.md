@@ -7,13 +7,13 @@ The relationship between `Invoice` and `Cf0925` is many-to-many. Therefore, we n
 There are a number of different cases for allocation, which are covered below.
 
 ## New Invoice
-When the invoice is new, the matched `Cf0925`s can simply be assigned to the `Invoice`.
+When the invoice is new, the matched `Cf0925`s can simply be assigned to the `Invoice#invoice_allocations` association.
 
 ## Change Invoice
 When there is a change to any of the data in an `Invoice` that affects the matching (`invoice_from`, 'service_start_date`, `service_end_date`, or `invoice_date`), the software has to re-match the invoice, and then [merge](#Merging-Matches-and-Allocations) the new list of matching `Cf0925`s with the existing allocations on the invoice.
 
 ## New Cf0925
-When there is a new `Cf0925`, [merge](#Merging-Matches-and-Allocations) all the child's invoices (for the fiscal year of the `Cf0925`).
+When there is a new `Cf0925`, match and [merge](#Merging-Matches-and-Allocations) all the child's invoices (for the fiscal year of the `Cf0925`).
 
 ## Change Cf0925
 When there is a change to the matching info of a `Cf0925` (`service_provider_name`, `agency_name`, `supplier_name`, `service_provider_service_start`, `service_provider_service_end`, `fiscal_year`), match and [merge](#Merging-Matches-and-Allocations) all the child's invoices (for the fiscal year of the `Cf0925`).
