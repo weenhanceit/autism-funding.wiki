@@ -1,4 +1,4 @@
-The [matching process](Matching-Invoices-and-Cf0925-Models) only finds `Cf0925`s that match `Invoice`s. It doesn't do more than give a collection of `Cf0925`s that match the `Invoice` based on the [criteria for matching](Matching-Invoices-and-Cf0925-Models).
+The [matching process](/Matching-of-Invoice-and-Cf0925-Models) only finds `Cf0925`s that match `Invoice`s. It doesn't do more than give a collection of `Cf0925`s that match the `Invoice` based on the [criteria for matching](Matching-Invoices-and-Cf0925-Models).
 
 Many features of the application require that `Invoice`s and `Cf0925`s be connected to each other. We call the process of connecting the two models "allocating".
 
