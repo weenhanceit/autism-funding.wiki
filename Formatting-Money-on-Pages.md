@@ -33,3 +33,12 @@ We would like a consistent user experience for the format of money (or other num
 It looks like `toLocaleString()` isn't supported in Safari, and may not be supported in Webkit (or at least, all the options aren't supported). I wouldn't mind not properly supporting Safari, since it really only affects what the user sees, but if the problem is in Webkit, that's not good. The reason it's not good is that Capybara uses Webkit, and so does Poltergeist (TBC). So our tests wouldn't really be reflecting what we see in the browser.
 
 MDN says that Safari 10 and Webkit supports `toLocaleString()`. It also suggest using the `Number.format` property.
+
+### Comments
+
+1.) Although this comment will likely be deemed as "out of order", most of thinking in this wiki could be generalized so that we have a consistent user experience for all text box input, including text, integers and fixed numbers.  Although we will likely not address this at this time, the ramification of a general approach is that all text boxes are initialized consistently, and all text boxes have a change event javascript handler that will ensure that they are formatted consistently.
+
+2.) When formatting numbers for currency and fixed numbers - do we round extra decimal places or do we truncate extra decimal places?
+
+3.) I suggest that on numbers input that we begin by stripping off all non-numeric and non period characters.  Thus a user entering ' 5x7 8h$4.0923 ' would see his/her input formatted as '5,784.92'.  I further suggest that, in the case of multiple decimal points entered, only the first period be considered.  ('$5 5.561.90' would result in '55.56').  Adopting this approach makes it simpler to interpret input and they will be less requirement to ask questions of the user.
+
