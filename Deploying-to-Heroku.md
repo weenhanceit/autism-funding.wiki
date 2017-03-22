@@ -2,10 +2,7 @@ The documentation is pretty good: https://devcenter.heroku.com/articles/getting-
 
 Things we need to consider:
 
-* Installing the PDF tool
-
-    `heroku run apt-get install pdftk`
-
+* We can't install the PDF tool
 * Set SECRET_KEY_BASE in the environment
     * Heroku provides the environment variable
     * You need to include the `secrets.yml` file in the repository
