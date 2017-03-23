@@ -25,5 +25,14 @@ Things we need to consider:
 * Asset pipeline seems to be automatic -- yep.
 * URL
 
+    ```
+    heroku domains:add www.autism-funding.com --app agile-lowlands-26020
+    heroku domains:add www.autism-funding.ca --app agile-lowlands-26020
+    ```
+
+    Then point a CNAME in your DNS to the URL that Heroku gives for each of the above.
+    Note that you want to use `www.` in the domain name for Heroku. Your DNS should set up the CNAME
+for `www...`, and should have a `@` entry to map the domain default to `www...`.
+
 ## As Built
 Machine: agile-lowlands-26020   
